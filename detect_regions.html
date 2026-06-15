@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VORA CLOUD — Visual Crop & Chroma Key Utility</title>
+  <style>
+    :root {
+      --bg-dark: #09090b;
+      --bg-panel: #18181b;
+      --accent: #00e63d;
+      --accent-glow: rgba(0, 230, 61, 0.3);
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #f4f4f5;
+      --text-muted: #a1a1aa;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      user-select: none;
+    }
+    
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      height: 100vh;
+      display: flex;
+      overflow: hidden;
+    }
+    
+    /* Layout */
+    .sidebar {
+      width: 280px;
+      background-color: var(--bg-panel);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      overflow-y: auto;
+    }
+    
+    .sidebar-title {
+      padding: 24px;
+      font-size: 16px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      border-bottom: 1px solid var(--border);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sidebar-title span {
+      font-weight: 300;
+      color: white;
+    }
+    
+    .image-list {
+      list-style: none;
+      padding: 12px;
+    }
+    
+    .image-item {
+      padding: 12px;
+      margin-bottom: 8px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: background-color 0.2s, border-color 0.2s;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+    }
+    
+    .image-item:hover {
+      background-color: rgba(255, 255, 255, 0.03);
+      color: var(--text);
+    }
+    
+    .image-item.active {
+      background-color: rgba(0, 230, 61, 0.08);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    
+    .workspace {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    
+    .toolbar {
+      height: 70px;
+      background-color: var(--bg-panel);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 30px;
+      gap: 20px;
+    }
+    
+    .tool-group {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    
+    .tool-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+    
+    .btn {
+      background-color: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+    
+    .btn:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+    
+    .btn-accent {
+      background-color: var(--accent);
+      color: #000;
+      border: none;
+      font-weight: 600;
+    }
+    
+    .btn-accent:hover {
+      background-color: #00ff48;
+      box-shadow: 0 0 10px var(--accent-glow);
+    }
+    
+    .canvas-container {
+      flex: 1;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #0e0e11;
+      /* Grid background to see transparency */
+      background-image: 
+        linear-gradient(45deg, #151518 25%, transparent 25%), 
+        linear-gradient(-45deg, #151518 25%, transparent 25%), 
+        linear-gradient(45deg, transparent 75%, #151518 75%), 
+        linear-gradient(-45deg, transparent 75%, #151518 75%);
+      background-size: 20px 20px;
+      background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+      overflow: auto;
+      padding: 30px;
+    }
+    
+    canvas {
+      max-width: 100%;
+      max-height: 100%;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      cursor: crosshair;
+    }
+    
+    .code-panel {
+      height: 150px;
+      background-color: var(--bg-panel);
+      border-top: 1px solid var(--border);
+      padding: 20px 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    
+    .code-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .code-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    
+    .code-display {
+      background-color: rgba(0,0,0,0.3);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 12px;
+      font-family: monospace;
+      font-size: 13px;
+      color: #38bdf8;
+      white-space: nowrap;
+      overflow-x: auto;
+      user-select: text;
+    }
+
+    .slider-container {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      width: 120px;
+      height: 4px;
+      border-radius: 2px;
+      background: rgba(255,255,255,0.1);
+      outline: none;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+      cursor: pointer;
+    }
+
+    .swatch {
+      width: 20px;
+      height: 20px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      background-color: #000;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar Image List -->
+  <div class="sidebar">
+    <div class="sidebar-title">Vora<span>Cloud Utility</span></div>
+    <ul class="image-list" id="image-list">
+      <!-- Generated items -->
+    </ul>
+  </div>
+
+  <!-- Workspace area -->
+  <div class="workspace">
+    
+    <!-- Top toolbar -->
+    <div class="toolbar">
+      
+      <!-- Keying Controls -->
+      <div class="tool-group">
+        <span class="tool-label">Chroma Key</span>
+        <div class="swatch" id="color-swatch" title="Background Color to Remove"></div>
+        <div class="slider-container">
+          <input type="range" id="tolerance" min="0" max="150" value="45" title="Tolerance">
+          <span id="tolerance-val" style="font-size: 12px; font-weight: 600; width: 24px;">45</span>
+        </div>
+        <button class="btn" id="toggle-keying">Chroma Key: ON</button>
+      </div>
+
+      <!-- Crop / Drawing Controls -->
+      <div class="tool-group">
+        <span class="tool-label">Recortes</span>
+        <button class="btn" id="clear-points">Limpar Pontos</button>
+        <button class="btn btn-accent" id="download-png">Exportar PNG</button>
+      </div>
+
+    </div>
+
+    <!-- Canvas drawing zone -->
+    <div class="canvas-container">
+      <canvas id="workspace-canvas"></canvas>
+    </div>
+
+    <!-- Output Code display panel -->
+    <div class="code-panel">
+      <div class="code-header">
+        <span class="code-title">CSS Clip-Path output</span>
+        <button class="btn" id="copy-code" style="padding: 4px 10px; font-size: 11px;">Copiar Código</button>
+      </div>
+      <div class="code-display" id="code-display">polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)</div>
+    </div>
+
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      
+      const images = [
+        '00 BASE.jpeg',
+        '1.jpeg',
+        '2.jpeg',
+        '3.jpeg',
+        '4.jpeg',
+        '5.jpeg',
+        '6.jpeg',
+        '7.jpeg',
+        '8.jpeg',
+        'Extras (1).jpeg',
+        'Extras (2).jpeg',
+        'Extras (3).jpeg'
+      ];
+      
+      // Elements
+      const imageList = document.getElementById('image-list');
+      const canvas = document.getElementById('workspace-canvas');
+      const ctx = canvas.getContext('2d');
+      const swatch = document.getElementById('color-swatch');
+      const toleranceSlider = document.getElementById('tolerance');
+      const toleranceVal = document.getElementById('tolerance-val');
+      const toggleKeyingBtn = document.getElementById('toggle-keying');
+      const clearPointsBtn = document.getElementById('clear-points');
+      const downloadPngBtn = document.getElementById('download-png');
+      const copyCodeBtn = document.getElementById('copy-code');
+      const codeDisplay = document.getElementById('code-display');
+      
+      // State variables
+      let selectedImage = images[1]; // default to 1.jpeg
+      let originalImg = null;
+      let chromaKeyActive = true;
+      let keyColor = { r: 12, g: 12, b: 14 }; // Default dark
+      let tolerance = 45;
+      let points = []; // Array of {x, y} percentage coordinates
+      
+      // 1. Populate sidebar
+      images.forEach(img => {
+        const li = document.createElement('li');
+        li.className = `image-item ${img === selectedImage ? 'active' : ''}`;
+        li.textContent = img;
+        li.addEventListener('click', () => {
+          document.querySelector('.image-item.active').classList.remove('active');
+          li.classList.add('active');
+          selectedImage = img;
+          loadImage();
+        });
+        imageList.appendChild(li);
+      });
+
+      // 2. Load and draw Image
+      function loadImage() {
+        originalImg = new Image();
+        originalImg.src = selectedImage;
+        originalImg.onload = () => {
+          canvas.width = originalImg.width;
+          canvas.height = originalImg.height;
+          points = []; // Reset crop points when changing image
+          updateCanvas();
+        };
+      }
+
+      // 3. Process and Draw canvas
+      function updateCanvas() {
+        if (!originalImg) return;
+        
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(originalImg, 0, 0);
+        
+        if (chromaKeyActive) {
+          const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+          const data = imgData.data;
+          
+          for (let i = 0; i < data.length; i += 4) {
+            const r = data[i];
+            const g = data[i+1];
+            const b = data[i+2];
+            
+            const diff = Math.sqrt(
+              Math.pow(r - keyColor.r, 2) +
+              Math.pow(g - keyColor.g, 2) +
+              Math.pow(b - keyColor.b, 2)
+            );
+            
+            if (diff < tolerance || (r < 15 && g < 15 && b < 18)) {
+              data[i+3] = 0; // Transparent
+            }
+          }
+          ctx.putImageData(imgData, 0, 0);
+        }
+        
+        // Render crop lines
+        if (points.length > 0) {
+          ctx.strokeStyle = '#00e63d';
+          ctx.lineWidth = 4;
+          ctx.fillStyle = 'rgba(0, 230, 61, 0.15)';
+          
+          ctx.beginPath();
+          ctx.moveTo(points[0].x * canvas.width, points[0].y * canvas.height);
+          
+          for (let i = 1; i < points.length; i++) {
+            ctx.lineTo(points[i].x * canvas.width, points[i].y * canvas.height);
+          }
+          
+          if (points.length > 2) {
+            ctx.closePath();
+            ctx.fill();
+          }
+          ctx.stroke();
+          
+          // Draw dots
+          ctx.fillStyle = '#ffffff';
+          points.forEach(pt => {
+            ctx.beginPath();
+            ctx.arc(pt.x * canvas.width, pt.y * canvas.height, 8, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = '#000000';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+          });
+        }
+        
+        updateCodeDisplay();
+      }
+
+      // 4. Sample background color click handler
+      canvas.addEventListener('click', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        
+        // Calculate coordinate mapping due to CSS scaling
+        const scaleX = canvas.width / rect.width;
+        const scaleY = canvas.height / rect.height;
+        const x = (e.clientX - rect.left) * scaleX;
+        const y = (e.clientY - rect.top) * scaleY;
+        
+        // Shift key samples background color, standard click draws crop coordinates
+        if (e.shiftKey) {
+          const tempCanvas = document.createElement('canvas');
+          const tempCtx = tempCanvas.getContext('2d');
+          tempCanvas.width = originalImg.width;
+          tempCanvas.height = originalImg.height;
+          tempCtx.drawImage(originalImg, 0, 0);
+          
+          const pixel = tempCtx.getImageData(Math.floor(x), Math.floor(y), 1, 1).data;
+          keyColor = { r: pixel[0], g: pixel[1], b: pixel[2] };
+          
+          swatch.style.backgroundColor = `rgb(${keyColor.r}, ${keyColor.g}, ${keyColor.b})`;
+          updateCanvas();
+        } else {
+          // Draw mode: record click coordinates in percentage terms
+          points.push({
+            x: x / canvas.width,
+            y: y / canvas.height
+          });
+          updateCanvas();
+        }
+      });
+
+      // 5. Update clip-path text box
+      function updateCodeDisplay() {
+        if (points.length === 0) {
+          codeDisplay.textContent = 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)';
+          return;
+        }
+        
+        const ptStrings = points.map(pt => {
+          return `${(pt.x * 100).toFixed(1)}% ${(pt.y * 100).toFixed(1)}%`;
+        });
+        
+        codeDisplay.textContent = `clip-path: polygon(${ptStrings.join(', ')});`;
+      }
+
+      // Event Listeners
+      toleranceSlider.addEventListener('input', () => {
+        tolerance = parseInt(toleranceSlider.value);
+        toleranceVal.textContent = tolerance;
+        updateCanvas();
+      });
+
+      toggleKeyingBtn.addEventListener('click', () => {
+        chromaKeyActive = !chromaKeyActive;
+        toggleKeyingBtn.textContent = `Chroma Key: ${chromaKeyActive ? 'ON' : 'OFF'}`;
+        updateCanvas();
+      });
+
+      clearPointsBtn.addEventListener('click', () => {
+        points = [];
+        updateCanvas();
+      });
+
+      copyCodeBtn.addEventListener('click', () => {
+        navigator.clipboard.writeText(codeDisplay.textContent);
+        const originalText = copyCodeBtn.textContent;
+        copyCodeBtn.textContent = 'Copiado!';
+        setTimeout(() => copyCodeBtn.textContent = originalText, 1500);
+      });
+
+      downloadPngBtn.addEventListener('click', () => {
+        // Render separate canvas with transparent output cropped
+        const exportCanvas = document.createElement('canvas');
+        const exportCtx = exportCanvas.getContext('2d');
+        exportCanvas.width = canvas.width;
+        exportCanvas.height = canvas.height;
+        
+        exportCtx.drawImage(originalImg, 0, 0);
+        
+        // Remove background
+        if (chromaKeyActive) {
+          const imgData = exportCtx.getImageData(0, 0, exportCanvas.width, exportCanvas.height);
+          const data = imgData.data;
+          
+          for (let i = 0; i < data.length; i += 4) {
+            const r = data[i];
+            const g = data[i+1];
+            const b = data[i+2];
+            
+            const diff = Math.sqrt(
+              Math.pow(r - keyColor.r, 2) +
+              Math.pow(g - keyColor.g, 2) +
+              Math.pow(b - keyColor.b, 2)
+            );
+            
+            if (diff < tolerance || (r < 15 && g < 15 && b < 18)) {
+              data[i+3] = 0;
+            }
+          }
+          exportCtx.putImageData(imgData, 0, 0);
+        }
+        
+        // Apply crop masking
+        if (points.length > 2) {
+          const maskCanvas = document.createElement('canvas');
+          const maskCtx = maskCanvas.getContext('2d');
+          maskCanvas.width = exportCanvas.width;
+          maskCanvas.height = exportCanvas.height;
+          
+          maskCtx.fillStyle = '#000000';
+          maskCtx.beginPath();
+          maskCtx.moveTo(points[0].x * maskCanvas.width, points[0].y * maskCanvas.height);
+          for (let i = 1; i < points.length; i++) {
+            maskCtx.lineTo(points[i].x * maskCanvas.width, points[i].y * maskCanvas.height);
+          }
+          maskCtx.closePath();
+          maskCtx.fill();
+          
+          // Composite mask with transparency output
+          const exportImgData = exportCtx.getImageData(0, 0, exportCanvas.width, exportCanvas.height);
+          const maskImgData = maskCtx.getImageData(0, 0, maskCanvas.width, maskCanvas.height);
+          
+          for (let i = 3; i < exportImgData.data.length; i += 4) {
+            if (maskImgData.data[i] === 0) {
+              exportImgData.data[i] = 0; // Make outside pixels transparent
+            }
+          }
+          exportCtx.putImageData(exportImgData, 0, 0);
+        }
+        
+        // Download link
+        const link = document.createElement('a');
+        link.download = `vora_${selectedImage.replace(/\.[^/.]+$/, "")}_isolated.png`;
+        link.href = exportCanvas.toDataURL('image/png');
+        link.click();
+      });
+
+      // Initialize swatch bg color
+      swatch.style.backgroundColor = `rgb(${keyColor.r}, ${keyColor.g}, ${keyColor.b})`;
+      
+      // Init Load
+      loadImage();
+    });
+  </script>
+</body>
+</html>
