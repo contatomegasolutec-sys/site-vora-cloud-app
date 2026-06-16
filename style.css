@@ -219,6 +219,7 @@ main {
 .section-info {
   width: 42%;
   z-index: 10;
+  transition: background 0.5s ease, border 0.5s ease, padding 0.5s ease, box-shadow 0.5s ease, border-radius 0.5s ease;
 }
 .section-tag {
   color: var(--accent-color);
@@ -391,16 +392,19 @@ footer {
 /* Responsive Scaling */
 @media (max-width: 1024px) {
   header {
-    padding: 14px 4%;
+    padding: 12px 4%;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 12px;
+    gap: 10px;
   }
   .nav-links {
     width: 100%;
     justify-content: center;
     order: 3;
     gap: 20px;
+  }
+  .hero {
+    padding-top: 210px;
   }
   .hero-title {
     font-size: 42px;
@@ -435,3 +439,584 @@ footer {
     gap: 30px;
   }
 }
+
+/* Theme Selector Container */
+.theme-selector-container {
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  z-index: 9999;
+  
+  display: flex;
+  align-items: center;
+  gap: 0;
+  padding: 6px;
+  border-radius: 99px;
+  
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid var(--border-color);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+}
+
+/* Individual Theme Option Buttons */
+.theme-option-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  padding: 8px 16px;
+  border-radius: 99px;
+  font-weight: 600;
+  font-size: 13px;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  
+  white-space: nowrap;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Icons styling */
+.theme-option-btn svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+/* Hover and Active styles in collapsed/expanded states */
+.theme-option-btn.active {
+  background: #ffffff;
+  color: #1d1d1f;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* Collapsed State: hide inactive options */
+.theme-selector-container.collapsed .theme-option-btn:not(.active) {
+  max-width: 0;
+  opacity: 0;
+  padding: 8px 0;
+  margin: 0;
+  pointer-events: none;
+}
+.theme-selector-container.collapsed {
+  gap: 0;
+}
+
+/* Expanded State */
+.theme-selector-container.expanded {
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+}
+.theme-selector-container.expanded .theme-option-btn:not(.active) {
+  max-width: 160px;
+  opacity: 1;
+  pointer-events: auto;
+}
+.theme-selector-container.expanded .theme-option-btn:hover:not(.active) {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .theme-selector-container {
+    bottom: 16px;
+    left: 16px;
+    padding: 4px;
+  }
+  .theme-option-btn {
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+}
+
+/* Vision Pro Theme Styles */
+body.theme-vision-pro {
+  --bg-color: #0b0b0d;
+  --panel-bg: rgba(255, 255, 255, 0.03);
+  --border-color: rgba(255, 255, 255, 0.08);
+  --text-primary: #f5f5f7;
+  --text-secondary: #86868b;
+  
+  background: radial-gradient(circle at 50% 0%, #1e1d24, #08080a 80%) !important;
+  background-attachment: fixed !important;
+  color: #f5f5f7 !important;
+  transition: background 0.5s ease, color 0.5s ease;
+}
+
+body.theme-vision-pro::before {
+  content: "";
+  position: fixed;
+  top: 15%;
+  left: 10%;
+  width: 40vw;
+  height: 40vw;
+  background: radial-gradient(circle, rgba(0, 176, 47, 0.12) 0%, rgba(0, 176, 47, 0) 70%);
+  border-radius: 50%;
+  filter: blur(100px);
+  z-index: -1;
+  pointer-events: none;
+  animation: floatOrb 20s infinite alternate ease-in-out;
+}
+body.theme-vision-pro::after {
+  content: "";
+  position: fixed;
+  bottom: 10%;
+  right: 10%;
+  width: 50vw;
+  height: 50vw;
+  background: radial-gradient(circle, rgba(30, 80, 255, 0.08) 0%, rgba(30, 80, 255, 0) 70%);
+  border-radius: 50%;
+  filter: blur(120px);
+  z-index: -1;
+  pointer-events: none;
+  animation: floatOrb2 25s infinite alternate ease-in-out;
+}
+
+@keyframes floatOrb {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(5vw, 5vh) scale(1.1); }
+}
+@keyframes floatOrb2 {
+  0% { transform: translate(0, 0) scale(1.1); }
+  100% { transform: translate(-5vw, -5vh) scale(0.9); }
+}
+
+body.theme-vision-pro header {
+  background: rgba(15, 15, 20, 0.3) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+  backdrop-filter: blur(30px) saturate(150%) !important;
+  -webkit-backdrop-filter: blur(30px) saturate(150%) !important;
+}
+
+body.theme-vision-pro .nav-links a {
+  color: #a1a1a6;
+}
+body.theme-vision-pro .nav-links a:hover {
+  color: #ffffff;
+}
+
+body.theme-vision-pro .theme-selector-container {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+body.theme-vision-pro .theme-option-btn {
+  color: #ffffff;
+}
+body.theme-vision-pro .theme-option-btn.active {
+  background: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+body.theme-vision-pro .theme-selector-container.expanded {
+  background: rgba(255, 255, 255, 0.12);
+}
+body.theme-vision-pro .theme-selector-container.expanded .theme-option-btn:hover:not(.active) {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+body.theme-vision-pro .animate-section {
+  background-color: transparent !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+}
+body.theme-vision-pro .animate-section:nth-child(even) {
+  background-color: transparent !important;
+}
+
+body.theme-vision-pro .section-desc {
+  color: #d2d2d7;
+}
+
+body.theme-vision-pro .hero-desc {
+  color: #d2d2d7;
+}
+
+body.theme-vision-pro .clean-image {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+body.theme-vision-pro .extras-section {
+  background-color: transparent !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+}
+
+body.theme-vision-pro .extra-card {
+  background: rgba(255, 255, 255, 0.03) !important;
+  border: 1px solid rgba(255, 255, 255, 0.06) !important;
+  backdrop-filter: blur(20px) saturate(120%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(120%) !important;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+body.theme-vision-pro .extra-card:hover {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+  box-shadow: 0 25px 45px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+body.theme-vision-pro .extra-image-wrapper {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+}
+body.theme-vision-pro .extra-title {
+  color: #ffffff;
+}
+body.theme-vision-pro .extra-text {
+  color: #b0b0b5;
+}
+
+body.theme-vision-pro .final-showcase {
+  background-color: transparent !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+}
+
+body.theme-vision-pro .bento-section {
+  background-color: transparent !important;
+}
+body.theme-vision-pro .bento-card {
+  background: rgba(255, 255, 255, 0.02) !important;
+  border: 1px solid rgba(255, 255, 255, 0.05) !important;
+  backdrop-filter: blur(25px) !important;
+  -webkit-backdrop-filter: blur(25px) !important;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+body.theme-vision-pro .bento-card:hover {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+  box-shadow: 0 25px 45px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+body.theme-vision-pro .bento-title {
+  color: #ffffff;
+}
+body.theme-vision-pro .bento-desc {
+  color: #b0b0b5;
+}
+
+body.theme-vision-pro footer {
+  background: rgba(8, 8, 10, 0.5) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.06) !important;
+}
+body.theme-vision-pro .footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.06) !important;
+}
+
+/* Dark Spatial Section Info Cards & Images */
+body.theme-vision-pro .section-info {
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  backdrop-filter: blur(25px) saturate(120%) !important;
+  -webkit-backdrop-filter: blur(25px) saturate(120%) !important;
+  padding: 40px !important;
+  border-radius: 24px !important;
+  box-shadow: 0 25px 65px rgba(0, 0, 0, 0.35), 0 8px 20px rgba(0, 0, 0, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s cubic-bezier(0.16, 1, 0.3, 1), background 0.5s ease, border-color 0.5s ease !important;
+}
+body.theme-vision-pro .section-info:hover {
+  transform: translateY(-6px) scale(1.01) !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  border-color: rgba(255, 255, 255, 0.15) !important;
+  box-shadow: 0 45px 95px rgba(0, 0, 0, 0.55), 0 15px 35px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+}
+body.theme-vision-pro .clean-image {
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.6s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+body.theme-vision-pro .clean-image:hover {
+  transform: translateY(-5px) scale(1.01) !important;
+  box-shadow: 0 45px 95px rgba(0, 0, 0, 0.55), 0 15px 35px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+}
+
+/* Vision Pro Light Theme (Espacial Claro) */
+body.theme-vision-pro-light {
+  --bg-color: #f5f5f7;
+  --panel-bg: rgba(255, 255, 255, 0.12);
+  --border-color: rgba(255, 255, 255, 0.45);
+  --text-primary: #1d1d1f;
+  --text-secondary: #515154;
+  
+  background: radial-gradient(circle at 10% 20%, #e0f2fe 0%, #fdf4ff 35%, #ecfdf5 70%, #fff7ed 100%) !important;
+  background-attachment: fixed !important;
+  color: var(--text-primary) !important;
+  transition: background 0.5s ease, color 0.5s ease;
+}
+
+body.theme-vision-pro-light::before {
+  content: "";
+  position: fixed;
+  top: 10%;
+  left: 5%;
+  width: 45vw;
+  height: 45vw;
+  background: radial-gradient(circle, rgba(0, 176, 47, 0.14) 0%, rgba(0, 176, 47, 0) 70%);
+  border-radius: 50%;
+  filter: blur(120px);
+  z-index: -1;
+  pointer-events: none;
+  animation: floatOrb 25s infinite alternate ease-in-out;
+}
+body.theme-vision-pro-light::after {
+  content: "";
+  position: fixed;
+  bottom: 5%;
+  right: 5%;
+  width: 55vw;
+  height: 55vw;
+  background: radial-gradient(circle, rgba(0, 122, 255, 0.1) 0%, rgba(0, 122, 255, 0) 70%);
+  border-radius: 50%;
+  filter: blur(130px);
+  z-index: -1;
+  pointer-events: none;
+  animation: floatOrb2 30s infinite alternate ease-in-out;
+}
+
+body.theme-vision-pro-light header {
+  background: rgba(255, 255, 255, 0.12) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.45) !important;
+  backdrop-filter: blur(40px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(40px) saturate(180%) !important;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.02), inset 0 1px 0 rgba(255, 255, 255, 0.5) !important;
+}
+
+body.theme-vision-pro-light .nav-links a {
+  color: #515154;
+}
+body.theme-vision-pro-light .nav-links a:hover {
+  color: #000000;
+}
+
+body.theme-vision-pro-light .theme-selector-container {
+  background: rgba(255, 255, 255, 0.18) !important;
+  border: 1px solid rgba(255, 255, 255, 0.5) !important;
+  backdrop-filter: blur(30px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(30px) saturate(180%) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 16px 48px rgba(0, 0, 0, 0.06) !important;
+}
+body.theme-vision-pro-light .theme-option-btn {
+  color: #1d1d1f;
+}
+body.theme-vision-pro-light .theme-option-btn.active {
+  background: #ffffff;
+  color: #1d1d1f;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+body.theme-vision-pro-light .theme-selector-container.expanded {
+  background: rgba(255, 255, 255, 0.28) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 24px 64px rgba(0, 0, 0, 0.12) !important;
+}
+body.theme-vision-pro-light .theme-selector-container.expanded .theme-option-btn:hover:not(.active) {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+body.theme-vision-pro-light .animate-section {
+  background-color: transparent !important;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05) !important;
+}
+body.theme-vision-pro-light .animate-section:nth-child(even) {
+  background-color: transparent !important;
+}
+
+body.theme-vision-pro-light .section-info {
+  background: rgba(255, 255, 255, 0.14) !important;
+  border: 1px solid rgba(255, 255, 255, 0.45) !important;
+  backdrop-filter: blur(35px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(35px) saturate(180%) !important;
+  padding: 40px !important;
+  border-radius: 24px !important;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.04), 0 10px 20px rgba(0, 0, 0, 0.01), inset 0 1px 0 rgba(255, 255, 255, 0.7) !important;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s cubic-bezier(0.16, 1, 0.3, 1), background 0.5s ease, border-color 0.5s ease !important;
+}
+body.theme-vision-pro-light .section-info:hover {
+  transform: translateY(-6px) scale(1.01) !important;
+  background: rgba(255, 255, 255, 0.22) !important;
+  border-color: rgba(255, 255, 255, 0.65) !important;
+  box-shadow: 0 50px 100px rgba(0, 0, 0, 0.09), 0 15px 35px rgba(0, 0, 0, 0.03), inset 0 1px 0 rgba(255, 255, 255, 0.8) !important;
+}
+
+body.theme-vision-pro-light .section-title {
+  color: #1d1d1f !important;
+}
+
+body.theme-vision-pro-light .section-desc {
+  color: #515154;
+}
+
+body.theme-vision-pro-light .hero-desc {
+  color: #515154;
+}
+
+body.theme-vision-pro-light .clean-image {
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow: 0 40px 90px rgba(0, 0, 0, 0.07), 0 12px 30px rgba(0, 0, 0, 0.02), inset 0 1px 0 rgba(255, 255, 255, 0.6) !important;
+  background: rgba(255, 255, 255, 0.05);
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.6s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+body.theme-vision-pro-light .clean-image:hover {
+  transform: translateY(-5px) scale(1.01) !important;
+  box-shadow: 0 60px 120px rgba(0, 0, 0, 0.14), 0 20px 45px rgba(0, 0, 0, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.8) !important;
+}
+
+body.theme-vision-pro-light .extras-section {
+  background-color: transparent !important;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05) !important;
+}
+
+body.theme-vision-pro-light .extra-card {
+  background: rgba(255, 255, 255, 0.14) !important;
+  border: 1px solid rgba(255, 255, 255, 0.5) !important;
+  backdrop-filter: blur(30px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(30px) saturate(180%) !important;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.03), inset 0 1px 0 rgba(255, 255, 255, 0.6) !important;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s cubic-bezier(0.16, 1, 0.3, 1), background 0.5s ease, border-color 0.5s ease !important;
+}
+body.theme-vision-pro-light .extra-card:hover {
+  transform: translateY(-8px) scale(1.02) !important;
+  background: rgba(255, 255, 255, 0.24) !important;
+  border-color: rgba(255, 255, 255, 0.65) !important;
+  box-shadow: 0 35px 65px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.8) !important;
+}
+body.theme-vision-pro-light .extra-image-wrapper {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2) !important;
+}
+body.theme-vision-pro-light .extra-title {
+  color: #1d1d1f;
+}
+body.theme-vision-pro-light .extra-text {
+  color: #515154;
+}
+
+body.theme-vision-pro-light .final-showcase {
+  background-color: transparent !important;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05) !important;
+}
+
+body.theme-vision-pro-light .bento-section {
+  background-color: transparent !important;
+}
+body.theme-vision-pro-light .bento-card {
+  background: rgba(255, 255, 255, 0.12) !important;
+  border: 1px solid rgba(255, 255, 255, 0.45) !important;
+  backdrop-filter: blur(30px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(30px) saturate(180%) !important;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.03), inset 0 1px 0 rgba(255, 255, 255, 0.5) !important;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s cubic-bezier(0.16, 1, 0.3, 1), background 0.5s ease, border-color 0.5s ease !important;
+}
+body.theme-vision-pro-light .bento-card:hover {
+  transform: translateY(-6px) scale(1.015) !important;
+  background: rgba(255, 255, 255, 0.22) !important;
+  border-color: rgba(255, 255, 255, 0.6) !important;
+  box-shadow: 0 25px 55px rgba(0, 0, 0, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.7) !important;
+}
+
+body.theme-vision-pro-light footer {
+  background: rgba(240, 240, 243, 0.3) !important;
+  border-top: 1px solid rgba(0, 0, 0, 0.05) !important;
+}
+body.theme-vision-pro-light .footer-bottom {
+  border-top: 1px solid rgba(0, 0, 0, 0.05) !important;
+}
+
+/* Responsive Padding for Floating Glass Cards and Header clearance */
+@media (max-width: 768px) {
+  body.theme-vision-pro .section-info,
+  body.theme-vision-pro-light .section-info {
+    padding: 24px !important;
+    border-radius: 16px !important;
+  }
+  .hero {
+    padding-top: 220px;
+  }
+}
+
+/* Back to Top Button */
+.back-to-top-btn {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  z-index: 9999;
+  
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(15px);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.back-to-top-btn.show {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.back-to-top-btn:hover {
+  background: rgba(255, 255, 255, 0.95);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.12);
+}
+
+.back-to-top-btn svg {
+  width: 20px;
+  height: 20px;
+  transition: transform 0.3s ease;
+}
+
+.back-to-top-btn:hover svg {
+  transform: translateY(-2px);
+}
+
+/* Vision Pro Dark Theme Overrides for Back to Top */
+body.theme-vision-pro .back-to-top-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+body.theme-vision-pro .back-to-top-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.25);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 12px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* Vision Pro Light Theme Overrides for Back to Top */
+body.theme-vision-pro-light .back-to-top-btn {
+  background: rgba(255, 255, 255, 0.2) !important;
+  border: 1px solid rgba(255, 255, 255, 0.5) !important;
+  color: #1d1d1f !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 8px 32px rgba(0, 0, 0, 0.04);
+}
+body.theme-vision-pro-light .back-to-top-btn:hover {
+  background: rgba(255, 255, 255, 0.35) !important;
+  border-color: rgba(255, 255, 255, 0.6) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 12px 40px rgba(0, 0, 0, 0.08);
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+  .back-to-top-btn {
+    bottom: 16px;
+    right: 16px;
+    width: 40px;
+    height: 40px;
+  }
+}
+
+
+

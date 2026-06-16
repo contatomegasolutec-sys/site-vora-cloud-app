@@ -11,8 +11,19 @@
   
   <!-- CSS Stylesheet -->
   <link rel="stylesheet" href="style.css">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png">
 </head>
 <body>
+  <script>
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme === 'vision-pro') {
+      document.body.classList.add('theme-vision-pro');
+    } else if (savedTheme === 'vision-pro-light') {
+      document.body.classList.add('theme-vision-pro-light');
+    }
+  </script>
 
   <!-- Header / Navigation -->
   <header>
@@ -26,7 +37,7 @@
     <ul class="nav-links">
       <li><a href="#hero" class="nav-link">Início</a></li>
       <li><a href="#recursos" class="nav-link">Recursos</a></li>
-      <li><a href="#bento" class="nav-link">Diferenciais</a></li>
+      <li><a href="#extras" class="nav-link">Mais Ferramentas</a></li>
     </ul>
     <a href="https://wa.me/5581999999999?text=Ol%C3%A1!%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20personalizado%20do%20Vora%20Cloud." target="_blank" class="cta-button cta-whatsapp">
       <svg class="whatsapp-icon" viewBox="0 0 24 24" fill="currentColor" style="width: 18px; height: 18px;">
@@ -145,6 +156,18 @@
         </div>
       </div>
 
+      <!-- Section 9 -->
+      <div class="animate-section" id="section-9">
+        <div class="section-info reveal-on-scroll">
+          <div class="section-tag">Vendas e Divulgação</div>
+          <h2 class="section-title"><span>Catálogo</span> Digital</h2>
+          <p class="section-desc">Leve seus produtos até os seus clientes de forma profissional. Com o módulo de Catálogo Digital do Vora Cloud, você cria e compartilha um catálogo online interativo em segundos. Seus clientes podem navegar por categorias, ver fotos em alta definição, conferir preços atualizados e enviar pedidos detalhados diretamente para o seu WhatsApp, agilizando as vendas e modernizando o atendimento.</p>
+        </div>
+        <div class="section-visual reveal-on-scroll">
+          <img src="9.jpeg" alt="Catálogo Digital Vora Cloud" class="clean-image">
+        </div>
+      </div>
+
     </section>
 
     <!-- Final Multidevice Showcase Section -->
@@ -240,7 +263,7 @@
       <ul class="footer-links">
         <li><a href="#hero">Início</a></li>
         <li><a href="#recursos">Recursos</a></li>
-        <li><a href="#bento">Diferenciais</a></li>
+        <li><a href="#extras">Mais Ferramentas</a></li>
       </ul>
     </div>
     <div class="footer-bottom">
@@ -248,6 +271,27 @@
       <p>Desenvolvido com sofisticação de nível premium.</p>
     </div>
   </footer>
+
+  <!-- Theme Selector Container (Floating) -->
+  <div id="theme-selector-container" class="theme-selector-container collapsed">
+    <button class="theme-option-btn" data-theme="default" aria-label="Tema Padrão">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-15.07 1.41 1.41m11.3 11.3 1.41 1.41M2 12h2m16 0h2m-15.66 5.66-1.41 1.41m14.14-14.14-1.41 1.41"/></svg>
+      <span>Tema Padrão</span>
+    </button>
+    <button class="theme-option-btn" data-theme="vision-pro-light" aria-label="Tema Espacial Claro">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12c0-3.3 2.7-6 6-6h8c3.3 0 6 2.7 6 6s-2.7 6-6 6H8c-3.3 0-6-2.7-6-6z"/><circle cx="8" cy="12" r="2"/><circle cx="16" cy="12" r="2"/></svg>
+      <span>Espacial Claro</span>
+    </button>
+    <button class="theme-option-btn" data-theme="vision-pro" aria-label="Tema Espacial Escuro">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <span>Espacial Escuro</span>
+    </button>
+  </div>
+
+  <!-- Back to Top Button (Floating) -->
+  <button id="back-to-top" class="back-to-top-btn" aria-label="Voltar ao Topo">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+  </button>
 
   <!-- Scroll Reveal Script -->
   <script>
@@ -274,6 +318,82 @@
       
       revealElements.forEach(el => {
         observer.observe(el);
+      });
+
+      // Theme Selector logic
+      const selectorContainer = document.getElementById('theme-selector-container');
+      const optionButtons = selectorContainer.querySelectorAll('.theme-option-btn');
+
+      const setTheme = (themeName) => {
+        // Reset classes
+        document.body.classList.remove('theme-vision-pro', 'theme-vision-pro-light');
+        
+        // Update active class on options
+        optionButtons.forEach(btn => {
+          if (btn.getAttribute('data-theme') === themeName) {
+            btn.classList.add('active');
+          } else {
+            btn.classList.remove('active');
+          }
+        });
+
+        if (themeName === 'vision-pro-light') {
+          document.body.classList.add('theme-vision-pro-light');
+          localStorage.setItem('theme', 'vision-pro-light');
+        } else if (themeName === 'vision-pro') {
+          document.body.classList.add('theme-vision-pro');
+          localStorage.setItem('theme', 'vision-pro');
+        } else {
+          localStorage.setItem('theme', 'default');
+        }
+      };
+
+      // Check current state on load
+      const savedTheme = localStorage.getItem('theme') || 'default';
+      setTheme(savedTheme);
+
+      // Handle interactions
+      selectorContainer.addEventListener('click', (e) => {
+        const btn = e.target.closest('.theme-option-btn');
+        if (!btn) return;
+
+        if (selectorContainer.classList.contains('collapsed')) {
+          // If collapsed, clicking it expands it
+          selectorContainer.classList.remove('collapsed');
+          selectorContainer.classList.add('expanded');
+        } else {
+          // If expanded, clicking an option selects the theme and collapses it
+          const themeName = btn.getAttribute('data-theme');
+          setTheme(themeName);
+          selectorContainer.classList.remove('expanded');
+          selectorContainer.classList.add('collapsed');
+        }
+      });
+
+      // Collapse if clicked outside
+      document.addEventListener('click', (e) => {
+        if (!selectorContainer.contains(e.target) && selectorContainer.classList.contains('expanded')) {
+          selectorContainer.classList.remove('expanded');
+          selectorContainer.classList.add('collapsed');
+        }
+      });
+
+      // Back to Top logic
+      const backToTopBtn = document.getElementById('back-to-top');
+      
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 300) {
+          backToTopBtn.classList.add('show');
+        } else {
+          backToTopBtn.classList.remove('show');
+        }
+      });
+
+      backToTopBtn.addEventListener('click', () => {
+        window.scrollTo({
+          top: 0,
+          behavior: 'smooth'
+        });
       });
       
     });
