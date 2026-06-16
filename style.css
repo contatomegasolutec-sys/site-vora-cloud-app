@@ -448,10 +448,11 @@ footer {
   z-index: 9999;
   
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  align-items: stretch;
   gap: 0;
   padding: 6px;
-  border-radius: 99px;
+  border-radius: 24px;
   
   background: rgba(255, 255, 255, 0.75);
   border: 1px solid var(--border-color);
@@ -480,6 +481,11 @@ footer {
   
   white-space: nowrap;
   transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  
+  /* Order and height transitions for vertical expansion */
+  order: 1;
+  max-height: 40px;
+  box-sizing: border-box;
 }
 
 /* Icons styling */
@@ -494,15 +500,18 @@ footer {
   background: #ffffff;
   color: #1d1d1f;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  order: 2; /* Active button goes to the bottom of the column */
 }
 
 /* Collapsed State: hide inactive options */
 .theme-selector-container.collapsed .theme-option-btn:not(.active) {
-  max-width: 0;
+  max-height: 0;
   opacity: 0;
-  padding: 8px 0;
+  padding-top: 0;
+  padding-bottom: 0;
   margin: 0;
   pointer-events: none;
+  overflow: hidden;
 }
 .theme-selector-container.collapsed {
   gap: 0;
@@ -515,7 +524,7 @@ footer {
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
 }
 .theme-selector-container.expanded .theme-option-btn:not(.active) {
-  max-width: 160px;
+  max-height: 40px;
   opacity: 1;
   pointer-events: auto;
 }
@@ -529,6 +538,7 @@ footer {
     bottom: 16px;
     left: 16px;
     padding: 4px;
+    border-radius: 20px;
   }
   .theme-option-btn {
     padding: 6px 12px;
