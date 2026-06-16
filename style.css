@@ -109,12 +109,25 @@ header {
 .cta-button {
   background: var(--text-primary);
   color: #fff;
-  padding: 8px 20px;
+  padding: 0 20px;
   border-radius: 99px;
   font-weight: 600;
   text-decoration: none;
   font-size: 14px;
   transition: background-color 0.2s, transform 0.2s;
+  
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  white-space: nowrap;
+  box-sizing: border-box;
+  height: 38px;
+}
+.cta-button svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
 }
 .cta-button:hover {
   background-color: #000;
@@ -122,9 +135,6 @@ header {
 }
 .cta-whatsapp {
   background-color: #25d366 !important;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
 }
 .cta-whatsapp:hover {
   background-color: #1ebd56 !important;
