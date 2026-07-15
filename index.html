@@ -27,35 +27,60 @@
 
   <!-- Header / Navigation -->
   <header>
-    <a href="#" class="logo">
-      <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-        <path d="m9 11 2 2 4-4"/>
-      </svg>
-      VORA<span>CLOUD</span>
-    </a>
-    <ul class="nav-links">
-      <li><a href="#hero" class="nav-link">Início</a></li>
-      <li><a href="#recursos" class="nav-link">Recursos</a></li>
-      <li><a href="#extras" class="nav-link">Mais Ferramentas</a></li>
-    </ul>
-    <div class="header-actions">
-      <button class="cta-button cta-share" id="header-share-btn" aria-label="Compartilhar Website">
-        <svg class="share-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="18" cy="5" r="3"></circle>
-          <circle cx="6" cy="12" r="3"></circle>
-          <circle cx="18" cy="19" r="3"></circle>
-          <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
-          <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+    <div class="header-top-row">
+      <a href="#" class="logo">
+        <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          <path d="m9 11 2 2 4-4"/>
         </svg>
-        Compartilhar
-      </button>
-      <a href="https://wa.me/5581999999999?text=Ol%C3%A1!%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20personalizado%20do%20Vora%20Cloud." target="_blank" class="cta-button cta-whatsapp">
-        <svg class="whatsapp-icon" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M12.012 2c-5.506 0-9.988 4.482-9.988 9.988 0 1.76.459 3.483 1.33 5.004L2 22l5.147-1.352c1.468.8 3.111 1.22 4.865 1.22 5.506 0 9.988-4.482 9.988-9.988C22 6.482 17.518 2 12.012 2zm0 18.294c-1.554 0-3.078-.415-4.417-1.2L7.28 18.89l-3.056.803.818-2.978-.235-.374c-.86-1.37-1.314-2.96-1.314-4.597 0-4.814 3.916-8.73 8.73-8.73 4.814 0 8.73 3.916 8.73 8.73s-3.916 8.73-8.73 8.73zm4.786-6.54c-.262-.13-1.554-.767-1.795-.853-.24-.087-.416-.13-.591.13-.175.26-.677.853-.83 1.026-.153.173-.306.195-.568.065-.262-.13-1.107-.407-2.108-1.3-.78-.696-1.307-1.556-1.46-1.816-.153-.26-.016-.4-.148-.53-.118-.117-.262-.304-.393-.456-.13-.152-.175-.26-.262-.434-.087-.174-.044-.326-.022-.456.022-.13.175-.412.262-.607.087-.195.13-.347.065-.477-.065-.13-.591-1.424-.81-1.947-.213-.513-.45-.443-.615-.452l-.525-.008c-.184 0-.486.07-.74.348-.255.278-.973.953-.973 2.324 0 1.372 1 2.697 1.14 2.88.14.185 1.968 3.006 4.77 4.212.666.287 1.187.458 1.593.587.67.213 1.28.183 1.76.11.536-.08 1.554-.635 1.774-1.25.22-.615.22-1.14.153-1.25-.066-.11-.24-.174-.503-.304z"/>
-        </svg>
-        Solicitar orçamento
+        VORA<span>CLOUD</span>
       </a>
+      <div class="header-actions">
+        <a href="/app" class="cta-button cta-app">
+          <svg class="app-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="9" y1="3" x2="9" y2="21"></line>
+          </svg>
+          Acessar App
+        </a>
+        <a href="/shopping" class="cta-button cta-shopping">
+          <svg class="shopping-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          Acessar Shopping
+        </a>
+        <a href="/demonstracao" class="cta-button cta-demo">
+          <svg class="demo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+          </svg>
+          Demonstração
+        </a>
+        <button class="cta-button cta-share" id="header-share-btn" aria-label="Compartilhar Website">
+          <svg class="share-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="18" cy="5" r="3"></circle>
+            <circle cx="6" cy="12" r="3"></circle>
+            <circle cx="18" cy="19" r="3"></circle>
+            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+          </svg>
+          Compartilhar
+        </button>
+        <a href="https://wa.me/5562994049949?text=Ol%C3%A1!%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20personalizado%20do%20Vora%20Cloud." target="_blank" class="cta-button cta-whatsapp">
+          <svg class="whatsapp-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12.012 2c-5.506 0-9.988 4.482-9.988 9.988 0 1.76.459 3.483 1.33 5.004L2 22l5.147-1.352c1.468.8 3.111 1.22 4.865 1.22 5.506 0 9.988-4.482 9.988-9.988C22 6.482 17.518 2 12.012 2zm0 18.294c-1.554 0-3.078-.415-4.417-1.2L7.28 18.89l-3.056.803.818-2.978-.235-.374c-.86-1.37-1.314-2.96-1.314-4.597 0-4.814 3.916-8.73 8.73-8.73 4.814 0 8.73 3.916 8.73 8.73s-3.916 8.73-8.73 8.73zm4.786-6.54c-.262-.13-1.554-.767-1.795-.853-.24-.087-.416-.13-.591.13-.175.26-.677.853-.83 1.026-.153.173-.306.195-.568.065-.262-.13-1.107-.407-2.108-1.3-.78-.696-1.307-1.556-1.46-1.816-.153-.26-.016-.4-.148-.53-.118-.117-.262-.304-.393-.456-.13-.152-.175-.26-.262-.434-.087-.174-.044-.326-.022-.456.022-.13.175-.412.262-.607.087-.195.13-.347.065-.477-.065-.13-.591-1.424-.81-1.947-.213-.513-.45-.443-.615-.452l-.525-.008c-.184 0-.486.07-.74.348-.255.278-.973.953-.973 2.324 0 1.372 1 2.697 1.14 2.88.14.185 1.968 3.006 4.77 4.212.666.287 1.187.458 1.593.587.67.213 1.28.183 1.76.11.536-.08 1.554-.635 1.774-1.25.22-.615.22-1.14.153-1.25-.066-.11-.24-.174-.503-.304z"/>
+          </svg>
+          Solicitar orçamento
+        </a>
+      </div>
+    </div>
+    <div class="header-bottom-row">
+      <ul class="nav-links">
+        <li><a href="#hero" class="nav-link">Início</a></li>
+        <li><a href="#recursos" class="nav-link">Recursos</a></li>
+        <li><a href="#extras" class="nav-link">Mais Ferramentas</a></li>
+      </ul>
     </div>
   </header>
 
@@ -260,6 +285,170 @@
       </div>
     </section>
 
+    <!-- Ecosystem Section -->
+    <section class="ecosystem-section" id="ecossistema">
+      <div style="text-align: center; max-width: 800px; margin: 0 auto 60px auto;" class="reveal-on-scroll">
+        <div class="section-tag">Módulos Elite</div>
+        <h2 class="section-title">Conheça o Ecossistema</h2>
+        <p class="section-desc">Escolha o módulo ideal para a fase atual do seu negócio. Escalabilidade total e integração nativa.</p>
+      </div>
+
+      <div class="ecosystem-grid">
+        <!-- PDV -->
+        <div class="ecosystem-card reveal-on-scroll" style="background-color: #004d1a;" onclick="openEcosystemModal('pdv')">
+          <div class="ecosystem-card-bg-icon">📦</div>
+          <div class="ecosystem-card-body">
+            <span class="ecosystem-badge" style="background-color: #4dff00; color: #004d1a;">Full Release 2026</span>
+            <h3 class="ecosystem-card-title">📦 Ponto de Venda & Gestão 360º</h3>
+            <p class="ecosystem-card-desc">A solução definitiva para o varejo e atacado. Gerencie sua frente de caixa, equipe e financeiro em uma única plataforma de elite, com transparência total e controle absoluto.</p>
+          </div>
+          <div class="ecosystem-card-image-section">
+            <img src="/demonstracao/pdv-hero.png" alt="Ponto de Venda & Gestão 360º" class="ecosystem-card-img">
+            <div class="ecosystem-card-img-grad" style="color: #004d1a;"></div>
+            <div class="ecosystem-card-btn-container">
+              <button class="ecosystem-card-btn" style="background-color: #4dff00; color: #004d1a;">Saiba Mais</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- SS -->
+        <div class="ecosystem-card reveal-on-scroll" style="background-color: #5851db;" onclick="openEcosystemModal('presenca')">
+          <div class="ecosystem-card-bg-icon">📱</div>
+          <div class="ecosystem-card-body">
+            <span class="ecosystem-badge" style="background-color: rgba(255,255,255,0.2); color: #ffffff;">Viral Tech 2026</span>
+            <h3 class="ecosystem-card-title">📱 VORA CLOUD - SS</h3>
+            <p class="ecosystem-card-desc">Agendamento de Stories & Status para Instagram e WhatsApp no piloto automático.</p>
+          </div>
+          <div class="ecosystem-card-image-section">
+            <img src="/demonstracao/dominio-social-hero.png" alt="VORA CLOUD - SS" class="ecosystem-card-img">
+            <div class="ecosystem-card-img-grad" style="color: #5851db;"></div>
+            <div class="ecosystem-card-btn-container">
+              <button class="ecosystem-card-btn" style="background-color: #ffffff; color: #5851db;">Saiba Mais</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Radar -->
+        <div class="ecosystem-card reveal-on-scroll" style="background-color: #0ea5e9;" onclick="openEcosystemModal('radar')">
+          <div class="ecosystem-card-bg-icon">🛰️</div>
+          <div class="ecosystem-card-body">
+            <span class="ecosystem-badge" style="background-color: rgba(255,255,255,0.2); color: #ffffff;">Real-Time Insight 2026</span>
+            <h3 class="ecosystem-card-title">🛰️ Radar de Ofertas</h3>
+            <p class="ecosystem-card-desc">Monitoramento de preços de produtos nos fornecedores 24H. Nunca mais perca uma margem de lucro potente.</p>
+          </div>
+          <div class="ecosystem-card-image-section">
+            <img src="/demonstracao/radar-ofertas-hero.png" alt="Radar de Ofertas" class="ecosystem-card-img">
+            <div class="ecosystem-card-img-grad" style="color: #0ea5e9;"></div>
+            <div class="ecosystem-card-btn-container">
+              <button class="ecosystem-card-btn" style="background-color: #ffffff; color: #0ea5e9;">Saiba Mais</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- OS -->
+        <div class="ecosystem-card reveal-on-scroll" style="background-color: #f59e0b;" onclick="openEcosystemModal('assistance')">
+          <div class="ecosystem-card-bg-icon">🛠️</div>
+          <div class="ecosystem-card-body">
+            <span class="ecosystem-badge" style="background-color: rgba(255,255,255,0.2); color: #ffffff;">Professional Service 2026</span>
+            <h3 class="ecosystem-card-title">🛠️ VORA CLOUD O-S</h3>
+            <p class="ecosystem-card-desc">O gerador de ordens de serviço definitivo para assistência, troca ou garantia com inteligência de processos.</p>
+          </div>
+          <div class="ecosystem-card-image-section">
+            <img src="/demonstracao/assistencia-tecnica-hero.png" alt="VORA CLOUD O-S" class="ecosystem-card-img">
+            <div class="ecosystem-card-img-grad" style="color: #f59e0b;"></div>
+            <div class="ecosystem-card-btn-container">
+              <button class="ecosystem-card-btn" style="background-color: #ffffff; color: #f59e0b;">Saiba Mais</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ADS -->
+        <div class="ecosystem-card reveal-on-scroll" style="background-color: #e11d48;" onclick="openEcosystemModal('ads')">
+          <div class="ecosystem-card-bg-icon">📊</div>
+          <div class="ecosystem-card-body">
+            <span class="ecosystem-badge" style="background-color: rgba(255,255,255,0.2); color: #ffffff;">Growth Engine 2026</span>
+            <h3 class="ecosystem-card-title">📊 VORA CLOUD - ADS</h3>
+            <p class="ecosystem-card-desc">Campanhas automatizadas para Instagram, Facebook e Google Ads. O poder do tráfego pago no piloto automático.</p>
+          </div>
+          <div class="ecosystem-card-image-section">
+            <img src="/demonstracao/ads-command-hero.png" alt="VORA CLOUD - ADS" class="ecosystem-card-img">
+            <div class="ecosystem-card-img-grad" style="color: #e11d48;"></div>
+            <div class="ecosystem-card-btn-container">
+              <button class="ecosystem-card-btn" style="background-color: #ffffff; color: #e11d48;">Saiba Mais</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- CLASS -->
+        <div class="ecosystem-card reveal-on-scroll" style="background-color: #4f46e5;" onclick="openEcosystemModal('marketplace_news')">
+          <div class="ecosystem-card-bg-icon">🌐</div>
+          <div class="ecosystem-card-body">
+            <span class="ecosystem-badge" style="background-color: rgba(255,255,255,0.2); color: #ffffff;">Mass Scale 2026</span>
+            <h3 class="ecosystem-card-title">🌐 VORA CLOUD - CLASS</h3>
+            <p class="ecosystem-card-desc">Criação de anúncios no Facebook Marketplace com Robô de Automação total.</p>
+          </div>
+          <div class="ecosystem-card-image-section">
+            <img src="/demonstracao/imperio-marketplace-hero.png" alt="VORA CLOUD - CLASS" class="ecosystem-card-img">
+            <div class="ecosystem-card-img-grad" style="color: #4f46e5;"></div>
+            <div class="ecosystem-card-btn-container">
+              <button class="ecosystem-card-btn" style="background-color: #ffffff; color: #4f46e5;">Saiba Mais</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Estúdio -->
+        <div class="ecosystem-card reveal-on-scroll" style="background-color: #d946ef;" onclick="openEcosystemModal('creative_studio')">
+          <div class="ecosystem-card-bg-icon">🎨</div>
+          <div class="ecosystem-card-body">
+            <span class="ecosystem-badge" style="background-color: rgba(255,255,255,0.2); color: #ffffff;">Visual AI 2026</span>
+            <h3 class="ecosystem-card-title">🎨 Estúdio Criativo IA</h3>
+            <p class="ecosystem-card-desc">Transforme seu produto em um objeto de desejo instantâneo com o poder da Inteligência Artificial.</p>
+          </div>
+          <div class="ecosystem-card-image-section">
+            <img src="/demonstracao/estudio-criativo-hero.png" alt="Estúdio Criativo IA" class="ecosystem-card-img">
+            <div class="ecosystem-card-img-grad" style="color: #d946ef;"></div>
+            <div class="ecosystem-card-btn-container">
+              <button class="ecosystem-card-btn" style="background-color: #ffffff; color: #d946ef;">Saiba Mais</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ML -->
+        <div class="ecosystem-card reveal-on-scroll" style="background-color: #f97316;" onclick="openEcosystemModal('ml_shopee')">
+          <div class="ecosystem-card-bg-icon">🛍️</div>
+          <div class="ecosystem-card-body">
+            <span class="ecosystem-badge" style="background-color: rgba(255,255,255,0.2); color: #ffffff;">Expert Hub 2026</span>
+            <h3 class="ecosystem-card-title">🛍️ Mercado Livre & Shopee</h3>
+            <p class="ecosystem-card-desc">Assuma o controle total da sua presença nos maiores marketplaces com automação de elite.</p>
+          </div>
+          <div class="ecosystem-card-image-section">
+            <img src="/demonstracao/marketplace-hero.png" alt="Mercado Livre & Shopee" class="ecosystem-card-img">
+            <div class="ecosystem-card-img-grad" style="color: #f97316;"></div>
+            <div class="ecosystem-card-btn-container">
+              <button class="ecosystem-card-btn" style="background-color: #ffffff; color: #f97316;">Saiba Mais</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Shopping -->
+        <div class="ecosystem-card reveal-on-scroll" style="background-color: #0f172a;" onclick="openEcosystemModal('vora_shopping')">
+          <div class="ecosystem-card-bg-icon">💼</div>
+          <div class="ecosystem-card-body">
+            <span class="ecosystem-badge" style="background-color: #4dff00; color: #000000;">Vora Cloud - Shopping</span>
+            <h3 class="ecosystem-card-title">💼 Atacado & Distribuidores</h3>
+            <p class="ecosystem-card-desc">A solução definitiva para escalar seu atacado. Divulgue seu estoque e monitore preços estratégicos com inteligência artificial.</p>
+          </div>
+          <div class="ecosystem-card-image-section">
+            <img src="/demonstracao/shopping-hero.png" alt="Vora Cloud - Shopping" class="ecosystem-card-img">
+            <div class="ecosystem-card-img-grad" style="color: #0f172a;"></div>
+            <div class="ecosystem-card-btn-container">
+              <button class="ecosystem-card-btn" style="background-color: #4dff00; color: #000000;">Saiba Mais</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <!-- Footer -->
@@ -328,6 +517,33 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
           <span>Compartilhar</span>
         </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ecosystem Details Modal -->
+  <div id="ecosystem-modal" class="ecosystem-modal">
+    <div class="ecosystem-modal-overlay" id="ecosystem-modal-overlay"></div>
+    <div class="ecosystem-modal-content">
+      <button class="ecosystem-modal-close" id="ecosystem-modal-close" aria-label="Fechar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+      <div class="ecosystem-modal-header">
+        <h3 class="ecosystem-modal-title" id="eco-modal-title">Título do Módulo</h3>
+        <p class="ecosystem-modal-desc" id="eco-modal-desc">Descrição do módulo...</p>
+      </div>
+      <div class="ecosystem-modal-body">
+        <h4 class="ecosystem-modal-section-title">Principais Recursos</h4>
+        <div class="ecosystem-features-list" id="eco-modal-features-list">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+      <div class="ecosystem-modal-footer">
+        <div class="ecosystem-modal-price-container">
+          <span class="ecosystem-modal-price-label">Investimento</span>
+          <span class="ecosystem-modal-price-value" id="eco-modal-price">Valor</span>
+        </div>
+        <a href="/demonstracao" class="ecosystem-modal-action-btn">Testar no Simulador</a>
       </div>
     </div>
   </div>
@@ -497,6 +713,147 @@
             window.open(waShareUrl, '_blank');
           }
         });
+      }
+
+      // Ecosystem Data & Logic
+      const ECOSYSTEM_DATA = {
+        pdv: {
+          title: "📦 Ponto de Venda & Gestão 360º",
+          desc: "A solução definitiva para o varejo e atacado. Gerencie sua frente de caixa, equipe e financeiro em uma única plataforma de elite, com transparência total e controle absoluto.",
+          price: "R$ 350,00 (Contratação) + R$ 50,00/mês",
+          features: [
+            { title: "Nova Venda & Carrinho", desc: "Inicie vendas, adicione produtos ao carrinho e selecione o vendedor." },
+            { title: "Pagamentos & Troco", desc: "PIX via QR Code, cálculo de troco automático e comprovantes digitais." },
+            { title: "Consignação de Produtos", desc: "Saída para lojistas parceiros com registro de valor de garantia." },
+            { title: "Reserva de Produtos", desc: "Bloqueio temporário de estoque para clientes com tempo limite." },
+            { title: "Controle de Empréstimos", desc: "Gestão completa de consignados e devolução rápida de estoque." },
+            { title: "Ponto Eletrônico QR Code", desc: "Registro eletrônico de ponto via escaneamento de QR Code." }
+          ]
+        },
+        presenca: {
+          title: "📱 VORA CLOUD - SS",
+          desc: "Agendamento de Stories & Status para Instagram e WhatsApp no piloto automático.",
+          price: "Em Breve",
+          features: [
+            { title: "Stories & Status 24h", desc: "Publicação automatizada de Stories e Status em horários de pico." },
+            { title: "Engajamento Orgânico", desc: "Garanta presença constante da sua marca para mais visualizações." },
+            { title: "Dia a Dia & Promoções", desc: "Mantenha o público sempre aquecido com posts promocionais programados." }
+          ]
+        },
+        radar: {
+          title: "🛰️ Radar de Ofertas",
+          desc: "Monitoramento de preços de produtos nos fornecedores 24H. Nunca mais perca uma margem de lucro potente.",
+          price: "Acesse no VORA CLOUD - APP",
+          features: [
+            { title: "Rastreamento 24h", desc: "Monitoramento constante de preços nos maiores fornecedores." },
+            { title: "Alertas de Oportunidade", desc: "Notificação imediata ao atingir o preço de revenda ideal." },
+            { title: "Histórico de Variação", desc: "Analise o gráfico de preços para comprar na melhor hora." },
+            { title: "Inteligência de Compra", desc: "Indicações baseadas em dados sobre a reposição ideal de estoque." }
+          ]
+        },
+        assistance: {
+          title: "🛠️ VORA CLOUD O-S",
+          desc: "O gerador de ordens de serviço definitivo para assistência, troca ou garantia com inteligência de processos.",
+          price: "R$ 21,00 por mês",
+          features: [
+            { title: "Check List & Vistoria", desc: "Vistoria técnica com check list inteligente automático." },
+            { title: "Dossiê Visual em Nuvem", desc: "Fotos em HD salvas em tempo real no histórico do aparelho." },
+            { title: "Orçamentos & Aditivos", desc: "Criação de aditivos e aprovação de orçamentos online." },
+            { title: "Seleção de Técnico", desc: "Atribuição rápida e monitoramento de execução do técnico." }
+          ]
+        },
+        ads: {
+          title: "📊 VORA CLOUD - ADS",
+          desc: "Campanhas automatizadas para Instagram, Facebook e Google Ads. O poder do tráfego pago no piloto automático.",
+          price: "R$ 50,00 pagamento único",
+          features: [
+            { title: "Inteligência de Estratégia", desc: "IA planeja e escolhe a estratégia ideal de conversão." },
+            { title: "Segmentação Preditiva", desc: "Foco no público comprador ideal com base no seu nicho." },
+            { title: "Otimização de Orçamento", desc: "Gerenciamento de lances de lances automáticos para maior ROI." },
+            { title: "Robô de Criação Total", desc: "Gera design e copywriting dos anúncios autonomamente." }
+          ]
+        },
+        marketplace_news: {
+          title: "🌐 VORA CLOUD - CLASS",
+          desc: "Criação de anúncios no Facebook Marketplace com Robô de Automação total.",
+          price: "A partir de R$ 79,00/mês",
+          features: [
+            { title: "Robô de Automação", desc: "Criação, edição de preços e repostagem 100% automáticas." },
+            { title: "Postagem em Massa", desc: "Sincroniza seu catálogo completo de produtos em poucos cliques." },
+            { title: "Algoritmo Anti-Bloqueio", desc: "Variações inteligentes de textos para manter os posts sempre ativos." },
+            { title: "Postagem Sequencial", desc: "Controle estratégico de postagens para dominar o feed." }
+          ]
+        },
+        creative_studio: {
+          title: "🎨 Estúdio Criativo IA",
+          desc: "Transforme seu produto em um objeto de desejo instantâneo com o poder da Inteligência Artificial.",
+          price: "R$ 29,90 pagamento único",
+          features: [
+            { title: "Cenários de Luxo", desc: "Substitua o fundo original por estúdios de foto realistas em segundos." },
+            { title: "Peças em 1-Click", desc: "Otimização inteligente de iluminação, contraste e sombras." }
+          ]
+        },
+        ml_shopee: {
+          title: "🛍️ Mercado Livre & Shopee",
+          desc: "Assuma o controle total da sua presença nos maiores marketplaces com automação de elite.",
+          price: "Em Breve",
+          features: [
+            { title: "Sincronização de Estoque", desc: "Sincronização automática para evitar quebras de estoque." },
+            { title: "Agendamento de Preços", desc: "Programação antecipada de preços promocionais." }
+          ]
+        },
+        vora_shopping: {
+          title: "💼 Atacado & Distribuidores",
+          desc: "A solução definitiva para escalar seu atacado. Divulgue seu estoque e monitore preços estratégicos com inteligência artificial.",
+          price: "Grátis",
+          features: [
+            { title: "Escala de Atacado", desc: "Disponibilize seu estoque completo para milhares de lojistas." },
+            { title: "Inteligência de Preço", desc: "Alertas automáticos quando o preço-alvo ideal for atingido." },
+            { title: "Localização Estratégica", desc: "Conecte-se com fornecedores próximos para otimizar fretes." }
+          ]
+        }
+      };
+
+      const ecoModal = document.getElementById('ecosystem-modal');
+      const ecoModalClose = document.getElementById('ecosystem-modal-close');
+      const ecoModalOverlay = document.getElementById('ecosystem-modal-overlay');
+      
+      window.openEcosystemModal = (id) => {
+        const data = ECOSYSTEM_DATA[id];
+        if (!data) return;
+        
+        document.getElementById('eco-modal-title').textContent = data.title;
+        document.getElementById('eco-modal-desc').textContent = data.desc;
+        document.getElementById('eco-modal-price').textContent = data.price;
+        
+        const listContainer = document.getElementById('eco-modal-features-list');
+        listContainer.innerHTML = '';
+        
+        data.features.forEach(feat => {
+          const item = document.createElement('div');
+          item.className = 'ecosystem-feature-item';
+          item.innerHTML = `
+            <div class="ecosystem-feature-icon">✓</div>
+            <div>
+              <h4 class="ecosystem-feature-title">${feat.title}</h4>
+              <p class="ecosystem-feature-desc">${feat.desc}</p>
+            </div>
+          `;
+          listContainer.appendChild(item);
+        });
+        
+        ecoModal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      };
+      
+      const closeEcoModal = () => {
+        ecoModal.classList.remove('active');
+        document.body.style.overflow = '';
+      };
+      
+      if (ecoModalClose && ecoModalOverlay) {
+        ecoModalClose.addEventListener('click', closeEcoModal);
+        ecoModalOverlay.addEventListener('click', closeEcoModal);
       }
       
     });

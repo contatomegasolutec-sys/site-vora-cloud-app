@@ -62,15 +62,27 @@ header {
   top: 0;
   left: 0;
   width: 100%;
-  padding: 18px 8%;
+  padding: 12px 8%;
   display: flex;
-  justify-content: space-between;
-  align-items: center;
+  flex-direction: column;
+  gap: 12px;
   z-index: 1000;
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   background: rgba(245, 245, 247, 0.8);
   border-bottom: 1px solid var(--border-color);
+}
+.header-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+.header-bottom-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
 }
 .logo {
   font-family: var(--font-headline);
@@ -81,6 +93,7 @@ header {
   display: flex;
   align-items: center;
   gap: 6px;
+  white-space: nowrap;
 }
 .logo span {
   color: var(--accent-color);
@@ -102,6 +115,7 @@ header {
   font-weight: 500;
   font-size: 14px;
   transition: color 0.3s;
+  white-space: nowrap;
 }
 .nav-links a:hover {
   color: var(--text-primary);
@@ -138,6 +152,34 @@ header {
 }
 .cta-whatsapp:hover {
   background-color: #1ebd56 !important;
+}
+.cta-app {
+  background-color: var(--accent-color) !important;
+  color: #fff !important;
+}
+.cta-app:hover {
+  background-color: #008724 !important;
+}
+.cta-demo {
+  background-color: #3b82f6 !important;
+  color: #fff !important;
+}
+.cta-demo:hover {
+  background-color: #2563eb !important;
+}
+.cta-shopping {
+  background-color: #111115 !important;
+  color: #fff !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+.cta-shopping:hover {
+  background-color: #1f1f24 !important;
+}
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
 }
 
 /* Container and Sections */
@@ -403,14 +445,18 @@ footer {
 @media (max-width: 1024px) {
   header {
     padding: 12px 4%;
-    flex-wrap: wrap;
-    justify-content: center;
     gap: 10px;
   }
-  .nav-links {
-    width: 100%;
+  .header-top-row {
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
     justify-content: center;
-    order: 3;
+  }
+  .header-actions {
+    justify-content: center;
+  }
+  .nav-links {
     gap: 20px;
   }
   .hero {
@@ -1249,11 +1295,502 @@ body.theme-vision-pro-light .share-modal-content {
   box-shadow: 0 24px 64px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.6) !important;
 }
 
-@media (max-width: 1024px) {
+@media (max-width: 1300px) {
+  header {
+    padding: 15px 5%;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 15px;
+  }
+  
+  .nav-links {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    margin: 10px 0 5px 0;
+    gap: 32px;
+  }
+  
   .header-actions {
-    margin-top: 5px;
+    order: 2;
+    justify-content: flex-end;
+    flex-grow: 1;
+    max-width: none;
   }
 }
 
+@media (max-width: 900px) {
+  header {
+    padding: 15px 4%;
+  }
+  
+  .logo {
+    width: 100%;
+    justify-content: center;
+    margin-bottom: 5px;
+  }
+  
+  .nav-links {
+    order: 2;
+    margin: 10px 0;
+  }
+  
+  .header-actions {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    gap: 8px;
+  }
+}
 
+@media (max-width: 600px) {
+  .nav-links {
+    gap: 20px;
+  }
+  
+  .nav-links a {
+    font-size: 13px;
+  }
+  
+  .header-actions {
+    gap: 6px;
+  }
+  
+  .cta-button {
+    padding: 0 12px;
+    font-size: 13px;
+    height: 34px;
+    gap: 4px;
+  }
+  
+  .cta-button svg {
+    width: 15px;
+    height: 15px;
+  }
+}
+
+/* Spatial hover glow effects */
+body.theme-vision-pro .cta-app {
+  box-shadow: 0 0 15px rgba(0, 176, 47, 0.4);
+}
+body.theme-vision-pro .cta-demo {
+  box-shadow: 0 0 15px rgba(59, 130, 246, 0.4);
+}
+body.theme-vision-pro .cta-shopping {
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.15);
+}
+body.theme-vision-pro-light .cta-app {
+  box-shadow: 0 0 10px rgba(0, 176, 47, 0.2);
+}
+body.theme-vision-pro-light .cta-demo {
+  box-shadow: 0 0 10px rgba(59, 130, 246, 0.2);
+}
+body.theme-vision-pro-light .cta-shopping {
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+}
+
+/* Ecosystem Section */
+.ecosystem-section {
+  padding: 80px 24px;
+  background: transparent;
+  position: relative;
+  z-index: 10;
+}
+
+.ecosystem-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+@media (max-width: 1024px) {
+  .ecosystem-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .ecosystem-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ecosystem-card {
+  border-radius: 40px;
+  position: relative;
+  overflow: hidden;
+  min-height: 520px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 25px 65px rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  cursor: pointer;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+}
+
+.ecosystem-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 45px 95px rgba(0, 0, 0, 0.4);
+}
+
+.ecosystem-card-bg-icon {
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding: 32px;
+  opacity: 0.08;
+  font-size: 120px;
+  line-height: 1;
+  color: #ffffff;
+  pointer-events: none;
+  z-index: 0;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ecosystem-card:hover .ecosystem-card-bg-icon {
+  transform: scale(1.1) rotate(12deg);
+}
+
+.ecosystem-card-body {
+  padding: 32px 32px 24px 32px;
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  pointer-events: none;
+}
+
+.ecosystem-badge {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 10px;
+  font-weight: 900;
+  text-transform: uppercase;
+  padding: 6px 12px;
+  border-radius: 99px;
+  letter-spacing: 0.5px;
+}
+
+.ecosystem-card-title {
+  font-size: 28px;
+  font-weight: 900;
+  color: #ffffff;
+  line-height: 1.1;
+  letter-spacing: -0.5px;
+}
+
+.ecosystem-card-desc {
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.8);
+  line-height: 1.6;
+}
+
+.ecosystem-card-image-section {
+  margin-top: auto;
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 260px;
+  border-bottom-left-radius: 38px;
+  border-bottom-right-radius: 38px;
+  overflow: hidden;
+}
+
+.ecosystem-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ecosystem-card:hover .ecosystem-card-img {
+  transform: scale(1.08);
+}
+
+.ecosystem-card-img-grad {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 40px;
+  opacity: 0.5;
+  background: linear-gradient(to bottom, currentColor, transparent);
+}
+
+.ecosystem-card-btn-container {
+  position: relative;
+  z-index: 10;
+  padding: 32px;
+  margin-top: auto;
+}
+
+.ecosystem-card-btn {
+  width: 100%;
+  height: 56px;
+  border-radius: 16px;
+  border: none;
+  font-size: 14px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.ecosystem-card-btn:active {
+  transform: scale(0.97);
+}
+
+/* Modal details */
+.ecosystem-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.ecosystem-modal.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.ecosystem-modal-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(11, 11, 15, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.ecosystem-modal-content {
+  position: relative;
+  z-index: 1010;
+  width: 100%;
+  max-width: 800px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #14141a;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 40px;
+  box-shadow: 0 45px 95px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  transform: translateY(20px) scale(0.95);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ecosystem-modal.active .ecosystem-modal-content {
+  transform: translateY(0) scale(1);
+}
+
+.ecosystem-modal-close {
+  position: absolute;
+  top: 32px;
+  right: 32px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.ecosystem-modal-close:hover {
+  background: rgba(255, 255, 255, 0.12);
+  transform: scale(1.05);
+}
+
+.ecosystem-modal-header {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-right: 60px;
+}
+
+.ecosystem-modal-title {
+  font-size: 36px;
+  font-weight: 900;
+  color: #ffffff;
+  letter-spacing: -0.5px;
+}
+
+.ecosystem-modal-desc {
+  font-size: 16px;
+  color: #94a3b8;
+  line-height: 1.6;
+}
+
+.ecosystem-modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.ecosystem-modal-section-title {
+  font-size: 12px;
+  font-weight: 900;
+  text-transform: uppercase;
+  color: #4dff00;
+  letter-spacing: 1px;
+}
+
+.ecosystem-features-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+@media (max-width: 600px) {
+  .ecosystem-features-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ecosystem-feature-item {
+  display: flex;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  padding: 16px;
+  border-radius: 20px;
+  align-items: flex-start;
+}
+
+.ecosystem-feature-icon {
+  color: #4dff00;
+  font-size: 18px;
+  line-height: 1;
+  margin-top: 2px;
+}
+
+.ecosystem-feature-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 4px;
+}
+
+.ecosystem-feature-desc {
+  font-size: 12px;
+  color: #94a3b8;
+  line-height: 1.4;
+}
+
+.ecosystem-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 32px;
+}
+
+@media (max-width: 600px) {
+  .ecosystem-modal-footer {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+  }
+}
+
+.ecosystem-modal-price-container {
+  display: flex;
+  flex-direction: column;
+}
+
+.ecosystem-modal-price-label {
+  font-size: 12px;
+  text-transform: uppercase;
+  color: #64748b;
+  font-weight: 700;
+}
+
+.ecosystem-modal-price-value {
+  font-size: 20px;
+  font-weight: 900;
+  color: #ffffff;
+}
+
+.ecosystem-modal-action-btn {
+  background: #4dff00;
+  color: #000000;
+  font-size: 14px;
+  font-weight: 900;
+  text-transform: uppercase;
+  padding: 16px 32px;
+  border-radius: 16px;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(77, 255, 0, 0.2);
+  transition: all 0.2s;
+  text-decoration: none;
+  text-align: center;
+}
+
+.ecosystem-modal-action-btn:hover {
+  background: #ffffff;
+  color: #000000;
+  box-shadow: 0 10px 30px rgba(255, 255, 255, 0.2);
+}
+
+/* Light theme overrides for modal */
+body.theme-vision-pro-light .ecosystem-modal-overlay {
+  background: rgba(245, 245, 247, 0.85);
+}
+
+body.theme-vision-pro-light .ecosystem-modal-content {
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 45px 95px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+body.theme-vision-pro-light .ecosystem-modal-title,
+body.theme-vision-pro-light .ecosystem-feature-title,
+body.theme-vision-pro-light .ecosystem-modal-price-value {
+  color: #1d1d1f;
+}
+
+body.theme-vision-pro-light .ecosystem-modal-desc,
+body.theme-vision-pro-light .ecosystem-feature-desc {
+  color: #515154;
+}
+
+body.theme-vision-pro-light .ecosystem-feature-item {
+  background: rgba(0, 0, 0, 0.02);
+  border: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+body.theme-vision-pro-light .ecosystem-modal-close {
+  background: rgba(0, 0, 0, 0.04);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  color: #1d1d1f;
+}
+
+body.theme-vision-pro-light .ecosystem-modal-close:hover {
+  background: rgba(0, 0, 0, 0.08);
+}
+
+body.theme-vision-pro-light .ecosystem-modal-footer {
+  border-top-color: rgba(0, 0, 0, 0.08);
+}
 
